@@ -55,31 +55,33 @@ export default function Hero() {
           original does not do) a still frame remains rather than bare #737373.
 
           ⚠️ THE CROP ANCHOR DOES NOT LIVE HERE AND CANNOT. `.hero-media` / `.hero-video` in
-          globals.css set the position (78% 50% below 810px so the flag stays in shot, centre
-          above), and those selectors are UNLAYERED — a Tailwind `object-[…]` or
-          `bg-[position:…]` utility on these elements loses to them silently. That exact
-          mistake was made and reverted on 2026-08-19; change the crop in globals.css only. */}
+          globals.css set the position (centre at every tier), and those selectors are
+          UNLAYERED — a Tailwind `object-[…]` or `bg-[position:…]` utility on these elements
+          loses to them silently. That exact mistake was made and reverted on 2026-08-19;
+          change the crop in globals.css only. */}
       <div
         className="hero-media absolute inset-0 bg-cover"
-        style={{ backgroundImage: "url(/video/hero-israel-poster.jpg)" }}
+        style={{ backgroundImage: "url(/video/hero-cities-poster.jpg)" }}
       >
         {/* Original attributes: loop muted playsinline preload="none".
             autoPlay added because the original starts playback via JS on mount.
 
-            FOUR CLIPS, ONE FILE (2026-08-09). Tel Aviv at dusk with the flag → Tel Aviv
-            beachfront from the air → Jerusalem at sunset → Jerusalem at dusk, then sealed
-            back to the start so `loop` never cuts. Each dissolve is a 2s cross-fade; there
-            is no dip to black, because 2s of black behind the headline is a dead hero, not
-            a dramatic one.
+            THREE CLIPS, ONE FILE (2026-12-30). Tel Aviv beachfront from the air → Jerusalem
+            at sunset → Jerusalem at dusk, then sealed back to the start so `loop` never
+            cuts. Each dissolve is a 2s cross-fade; there is no dip to black, because 2s of
+            black behind the headline is a dead hero, not a dramatic one.
 
-            THE ORDER IS TWO CITIES, NOT A CLOCK. Tel Aviv's two shots run together and then
-            Jerusalem's two, which is also what keeps the Jerusalem pair adjacent — same
-            landmark at two distances, so that dissolve reads as a match dissolve.
+            THE FLAG CLIP IS OUT "FOR NOW" (user), AND THE CUT THAT HAS IT IS KEPT. It used to
+            lead. `hero-israel.mp4` + `hero-israel-poster.jpg` are still in public/video, so
+            bringing it back is two steps: point the three paths here at those files, and put
+            the phone crop in globals.css back to 78% 50% or the flag is out of shot there.
 
-            THE FLAG CLIP LEADS, AND THAT IS LOAD-BEARING (user's call, and it earns it): the
-            POSTER is frame 0, and it is what carries the white 64px headline until the video
-            streams in. A dark silhouette holds that type; a lit skyline does not. It also
-            puts the gentlest luma step on the loop wrap, the one seam that repeats forever.
+            THE JERUSALEM PAIR STAYS ADJACENT — same landmark at two distances, so that
+            dissolve reads as a match dissolve.
+
+            THE POSTER IS FRAME 0. It carries the white 64px headline until the video streams
+            in, and it is all a reduced-motion visitor sees, so re-export it whenever the
+            opening clip changes.
 
             THE SPEED IS BAKED INTO THE FILE, not applied with `playbackRate` — the sources
             are 24fps, and slowing them in the browser would drop the effective rate below
@@ -89,8 +91,8 @@ export default function Hero() {
         <video
           className="hero-video h-full w-full object-cover"
           style={{ borderRadius: 0 }}
-          src="/video/hero-israel.mp4"
-          poster="/video/hero-israel-poster.jpg"
+          src="/video/hero-cities.mp4"
+          poster="/video/hero-cities-poster.jpg"
           autoPlay
           loop
           muted
