@@ -19,15 +19,13 @@ capture via Chrome DevTools Protocol at exact viewports — evidence in
 `assets/measurements.json` and `assets/render-*.png`. No horizontal overflow at any width;
 `npm run build` clean.
 
-Background is **four clips in one file** as of 2026-08-09 — Tel Aviv at dusk with the
-Israeli flag → Tel Aviv beachfront from the air → Jerusalem at sunset → Jerusalem at dusk,
-then sealed back to the start. 0.6x, 28.7s, 6.0 MB, `public/video/hero-israel.mp4`. All four
-sources were supplied by the user. The clip count went 4 (montage, 08-02) → 1 (08-05) → 2 → 3 → 4 over 2026-08-09 alone;
-only the last of those is live.
+Background is **three clips in one file** as of 2026-12-30 — Tel Aviv beachfront from the air →
+Jerusalem at sunset → Jerusalem at dusk, then sealed back to the start. 0.6x, 17.4s, 5.7 MB,
+`public/video/hero-cities.mp4`.
 
-**The flag is back**, so the crop-anchor question is open again: `object-position` is still
-the target's own `50% 50%` at every tier, and at 390 the flag is cropped out entirely. See
-the 2026-08-05 entry, which measured it. Unresolved, and the user's call.
+**The flag clip is out "for now"** (user). The four-clip cut that opens on it is kept, unreferenced,
+as `public/video/hero-israel.mp4` + `hero-israel-poster.jpg`. Restoring it is two steps — see the
+2026-12-30 entry. `object-position` is `50% 50%` at every tier while the flag is out.
 
 > **Assets referenced in older log entries below are now local-only.** As of 2026-08-02 the
 > raw source clips (`assets/*.mp4`), our render screenshots (`assets/render-*.png`) and the
@@ -44,6 +42,53 @@ animation. Both need a look at the live site.
 ---
 
 ## Log
+
+### 2026-12-30 — the flag clip is out "for now"; three clips, 17.4s
+
+**Trigger:** user — *"for our landing page that has the israeli flag video, you can remove that
+video to the compilation for now"*.
+
+**Shipped:** `public/video/hero-cities.mp4` + `hero-cities-poster.jpg` (frame 0, 170 KB).
+1920×1080, 30fps, 521 frames, **17.4s, 5.7 MB**. Same order minus the flag: Tel Aviv aerial →
+Jerusalem sunset → Jerusalem dusk. `Hero.tsx` points at the new pair.
+
+**To bring the flag back:** point the three paths in `Hero.tsx` at `hero-israel.mp4` /
+`hero-israel-poster.jpg` (both still in `public/video/`), and put the phone anchor in
+`globals.css` back to `78% 50%` below 810px, `50% 50%` above.
+
+**Decisions**
+
+- **Cut from the shipped four-clip file, because the sources are gone.** The 2026-08-09 masters
+  were gitignored and are no longer on this PC (Downloads, Documents, Videos, Desktop, Pictures
+  and OneDrive searched). This is therefore a second-generation encode, so crf 22 rather than 27
+  to keep the losses from stacking — which is why a shorter file weighs nearly the same.
+- **Usable range is frames 218–798 of `hero-israel.mp4`.** The flag pole is still faintly visible
+  in the dissolve at 209–210, and the flag starts coming back at ~801.
+- **The aerial gets ~2s less screen time than the other two.** The loop seal needs 2s of overlap
+  and had to spend the aerial's own opening; everything before it has the flag in it. A re-cut
+  from sources would even that out.
+- **Phone crop back to centre.** 78% existed only for the flag. Compared both crops on all three
+  clips: 78% misses the hotel tower and the gold dome, centre holds them.
+- **New filename, not an overwrite** — keeps the flag cut restorable and avoids any cached copy of
+  the old video showing under the same URL.
+- ⚠️ **The opening frame is now a lit skyline** with the Sheraton tower (logo visible) behind the
+  headline. The 2026-08-09 entry argued a dark opener carries the white type better, so the scrim
+  is doing that job alone now. If it reads badly, Jerusalem at dusk is the darkest of the three
+  and the loop can be rotated to start there.
+
+**Recipe** (one pass, 27s, 607 MB; the memory limiter needs ~2.7 GB free before it will start):
+
+```
+ffmpeg -i hero-israel.mp4 -i hero-israel.mp4 -filter_complex
+  "[0:v]trim=start_frame=278:end_frame=799,setpts=PTS-STARTPTS[main];
+   [1:v]trim=start_frame=218:end_frame=278,setpts=PTS-STARTPTS[head];
+   [main][head]xfade=transition=fade:duration=2:offset=15.366667[out]"
+  -map "[out]" -an -c:v libx264 -preset slow -crf 22 -x264-params rc-lookahead=30
+  -pix_fmt yuv420p -r 30 -movflags +faststart hero-cities.mp4
+```
+
+**Verified:** one frame per second plus the loop seam looked at — no flag, and the last frame
+matches frame 0. **Not verified:** not viewed in a browser at any tier; no build run.
 
 ### 2026-09-22 (later) — REVERTED: wrapper back to 648 / 568 / 344
 

@@ -90,15 +90,15 @@ interpolate through rgba(0,0,0,0) and grey the fade. Kept literal.
 ### Assets
 | Asset | Detail |
 |---|---|
-| Video | `/video/hero-israel.mp4` · 1920×1080 · h264 · 30fps · 28.7s · 6.0 MB |
-| Poster | `/video/hero-israel-poster.jpg` |
-| Superseded | `hero-tel-aviv.*` (2026-08-02) → `hero-clix.*` (2026-08-05) → this, 2026-08-09. `hero-clix.mp4` is still live — it is `/clix`'s Video block. `hero-tel-aviv.*` is unreferenced. |
+| Video | `/video/hero-cities.mp4` · 1920×1080 · h264 · 30fps · 17.4s · 5.7 MB |
+| Poster | `/video/hero-cities-poster.jpg` — frame 0 |
+| Superseded | `hero-tel-aviv.*` (2026-08-02) → `hero-clix.*` (2026-08-05) → `hero-israel.*` (2026-08-09, four clips led by the flag) → this, 2026-12-30. All three are unreferenced; `hero-israel.*` is **kept on purpose**, the flag is only out "for now". |
 | Attributes | `loop muted playsinline preload="none"` |
 | Fit | `object-fit:cover; border-radius:0` |
 | Crop anchor | `object-position:50% 50%` at every tier — **matches the target**, no deviation |
-| Content | **Four-clip Israeli sunset montage** — Tel Aviv skyline silhouette, Jaffa port + St Peter's clock tower, aerial sun, residential towers. Sources were chosen by the user; licences and the full ffmpeg chain are in [public/README.md](../../public/README.md). |
-| Assembly | 4 segments × 4.95s with 1.2s crossfades, ordered by tone (dark → warm → bright → golden → wraps to dark) so each blend sits between similar luminance. Loop-sealed: the head is crossfaded over the tail then trimmed, so `loop` shows no cut. **15.015s / 360 frames @ 24000/1001** — the target's own container spec is 15.098s / 362 frames. |
-| Grade | One unify pass, `contrast 1.04 / saturation 1.06`. Clip 3 additionally warmed (it read cooler and hazier than the other three). Not calibrated to the reference's band numbers — the montage is a deliberate content deviation, so matching its luminance profile to the NYC footage would be measuring against the wrong target. |
+| Content | **Three clips** — Tel Aviv beachfront from the air, Jerusalem at sunset, Jerusalem at dusk. All supplied by the user. |
+| Assembly | Three clips at 0.6x with 2s crossfades, loop-sealed: the head is crossfaded over the tail then trimmed, so `loop` shows no cut. 521 frames. Cut from `hero-israel.mp4`; recipe in [CONTEXT.md](CONTEXT.md), 2026-12-30. |
+| Grade | None added in this cut. Only the sunset clip is graded (2026-08-09). Not calibrated to the reference's band numbers — the montage is a deliberate content deviation, so matching its luminance profile to the NYC footage would be measuring against the wrong target. |
 
 ### Interactive states
 | State | Behavior |
@@ -111,7 +111,7 @@ interpolate through rgba(0,0,0,0) and grey the fade. Kept literal.
 ### Motion
 | What animates | Trigger | Duration | Easing | Notes |
 |---|---|---|---|---|
-| Background video | loop | 14.3s | linear | `preload="none"`, poster first |
+| Background video | loop | 17.4s | linear | `preload="none"`, poster first |
 | Entrance reveal | — | — | — | **Not measured** — Framer animates in JS |
 
 The capture contains exactly one authored transition site-wide
