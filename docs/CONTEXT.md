@@ -15,6 +15,14 @@ Line format:
 
 ---
 
+## 2026-12-30
+
+- `hero` — **Flag clip out of the background video "for now"** (user). New three-clip cut
+  `public/video/hero-cities.mp4` (17.4s, 5.7 MB) + poster: Tel Aviv aerial → Jerusalem sunset →
+  Jerusalem dusk. Phone crop back to `50% 50%`, since 78% existed only for the flag. The flag cut
+  (`hero-israel.*`) is kept for restoring. Cut from the shipped file: the sources are no longer on
+  this PC. Not viewed in a browser. → [detail](../features/hero/CONTEXT.md)
+
 ## 2026-10-26
 
 - `testimonials` — **Unmounted from the home page** at the user's request ("remove this whole

@@ -369,30 +369,22 @@ body {
 }
 
 /* Hero background crop anchor.
-   ⚠️ THE PHONE TIER IS ANCHORED AT 78% AGAIN (2026-08-19), AND THIS RULE IS WHERE IT LIVES.
-   These selectors are unlayered, so they beat any Tailwind utility on the same elements —
-   a `object-[78%_50%]` class on the <video> loses to this block silently. History proves the
-   point: an earlier build anchored the phone tier at 78% for a right-edge flag, the flag
-   footage was swapped out on 2026-08-02 and the anchor removed — then the flag clip returned
-   (2026-08-09, leading the four-clip montage) with the flag in the right third of frame,
-   pole at ~68% width. A portrait phone's cover-crop shows ~25% of the frame width; centred
-   that window is 37%–63% and the flag is entirely out of shot. 78% frames pole and stripes.
-   From 810px up the visible window is wide enough that centre already holds the flag, so the
-   tablet/desktop tiers track the target's 50% 50%. Both layers move together: the wrapper's
-   background is the reduced-motion still and must frame the same picture as the video. */
+   CENTRE AT EVERY TIER, the target's own value, since the flag clip came out (2026-12-30).
+   A portrait phone's cover-crop shows ~25% of the frame width, and on the three clips that
+   remain the subjects — the hotel tower, the gold dome — sit in that middle window.
+   ⚠️ IF THE FLAG CLIP COMES BACK, THE PHONE TIER NEEDS 78% 50% AGAIN (50% 50% from 810px up).
+   The flag fills the right third of its frame, pole at ~68% width; the centred window is
+   37%–63%, so it would be entirely out of shot on a phone. The anchor has now gone in and out
+   with that footage twice.
+   ⚠️ THIS RULE IS WHERE IT LIVES. These selectors are unlayered, so they beat any Tailwind
+   utility on the same elements — an `object-[78%_50%]` class on the <video> loses to this
+   block silently. Both layers move together: the wrapper's background is the reduced-motion
+   still and must frame the same picture as the video. */
 .hero-media {
-  background-position: 78% 50%;
+  background-position: 50% 50%;
 }
 .hero-video {
-  object-position: 78% 50%;
-}
-@media (min-width: 810px) {
-  .hero-media {
-    background-position: 50% 50%;
-  }
-  .hero-video {
-    object-position: 50% 50%;
-  }
+  object-position: 50% 50%;
 }
 
 /* In-page nav scrolling (2026-08-05). The nav's links point at sections on this

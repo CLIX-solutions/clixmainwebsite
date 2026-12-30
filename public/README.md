@@ -75,7 +75,9 @@ Do not apply them to home-page sections.
 
 | File | What it is |
 |---|---|
-| `hero-tel-aviv.mp4` | **In use.** 1920×1080 · h264 · yuv420p · 24000/1001 fps · 15.015s · 360 frames · 6.52 MB |
+| `hero-cities.mp4` + `hero-cities-poster.jpg` | **In use** since 2026-12-30. Three clips, no flag. 1920×1080 · h264 · 30fps · 17.4s · 5.7 MB |
+| `hero-israel.mp4` + `hero-israel-poster.jpg` | **Unreferenced, keep.** The four-clip cut that opens on the Israeli flag, out "for now". Restore steps in [features/hero/CONTEXT.md](../features/hero/CONTEXT.md) |
+| `hero-tel-aviv.mp4` | **Unreferenced.** 1920×1080 · h264 · yuv420p · 24000/1001 fps · 15.015s · 360 frames · 6.52 MB |
 | `hero-tel-aviv-poster.jpg` | Poster frame — frame 0 of the montage (`preload="none"` shows this first) |
 | `hero-original.mp4` | **Local only — not in the repo.** The target's actual hero video (US flag over the NYC skyline), kept on disk as the fidelity baseline and grading reference. 6.55 MB |
 | `hero-poster-original.jpg` | **Local only — not in the repo.** The target's actual poster frame |
@@ -88,7 +90,7 @@ Do not apply them to home-page sections.
 sunset footage in place of the original's NYC skyline. Everything else in the hero — layout,
 type, overlay, video attributes, crop anchor — matches the capture exactly.
 
-Current build is a **four-clip sunset montage** (2026-08-02, sources chosen by the user).
+The 2026-08-02 build was a **four-clip sunset montage** (sources chosen by the user).
 It replaced an earlier Tel-Aviv-skyline-plus-Israeli-flag composite; the flag layer is gone,
 so there is no longer an edge-anchored subject and `object-position` is back to the target's
 own `50% 50%` at every tier.
